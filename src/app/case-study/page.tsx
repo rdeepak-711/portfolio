@@ -22,7 +22,7 @@ const STUDIES = [
     org: "UiPath",
     href: "/case-study/uipath-ml",
     blurb:
-      "Building the automations around a Communications Mining classifier, wiring its output into SAP and ServiceNow, and lifting enterprise workflow throughput by 70%.",
+      "Building the automations around a Communications Mining classifier, wiring its output into SAP and ServiceNow, and cutting the manual hours one client team spent replying to invoice-status emails by 70%.",
   },
 ];
 

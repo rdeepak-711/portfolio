@@ -18,8 +18,8 @@ function deps(over: Partial<Parameters<typeof createDeeHandler>[0]> = {}) {
     store: new MemoryStore(),
     spentToday: async () => 0,
     addSpend: vi.fn(async () => {}),
-    primary: vi.fn(async () => reply('Deepak built 70+ sites. [F2]')),
-    fallback: vi.fn(async () => reply('Fallback: Deepak built 70+ sites.')),
+    primary: vi.fn(async () => reply('Deepak built 80+ sites. [F2]')),
+    fallback: vi.fn(async () => reply('Fallback: Deepak built 80+ sites.')),
     price,
     ...over,
   }
@@ -48,9 +48,9 @@ describe('Dee handler when the store fails', () => {
 
 describe('claim tags', () => {
   it('strips inline claim tags from the answer text, keeping claimIds', async () => {
-    const d = deps({ primary: vi.fn(async () => ({ ...reply('Deepak built 70+ sites [F2, U1]. He is in Chennai. [U1]'), claimIds: ['F2', 'U1'] })) })
+    const d = deps({ primary: vi.fn(async () => ({ ...reply('Deepak built 80+ sites [F2, U1]. He is in Chennai. [U1]'), claimIds: ['F2', 'U1'] })) })
     const body = await (await createDeeHandler(d)(req())).json()
-    expect(body.text).toBe('Deepak built 70+ sites. He is in Chennai.')
+    expect(body.text).toBe('Deepak built 80+ sites. He is in Chennai.')
     expect(body.claimIds).toEqual(['F2', 'U1'])
   })
 

@@ -17,8 +17,8 @@ function deeDeps(over: Partial<Parameters<typeof createDeeHandler>[0]> = {}) {
     store: new MemoryStore(),
     spentToday: async () => spent,
     addSpend: vi.fn(async (usd: number) => { spent += usd }),
-    primary: vi.fn(async () => reply('Deepak built 70+ sites through the pipeline.')),
-    fallback: vi.fn(async () => reply('Fallback: Deepak built 70+ sites.')),
+    primary: vi.fn(async () => reply('Deepak built 80+ sites through the pipeline.')),
+    fallback: vi.fn(async () => reply('Fallback: Deepak built 80+ sites.')),
     price,
     ...over,
   }
@@ -36,7 +36,7 @@ describe('Dee handler', () => {
     const res = await createDeeHandler(deps)(deeReq(ask))
     expect(res.status).toBe(200)
     const body = await res.json()
-    expect(body).toMatchObject({ text: 'Deepak built 70+ sites through the pipeline.', claimIds: ['F2'], escalate: false, source: 'primary' })
+    expect(body).toMatchObject({ text: 'Deepak built 80+ sites through the pipeline.', claimIds: ['F2'], escalate: false, source: 'primary' })
     expect(deps.addSpend).toHaveBeenCalledOnce()
     expect(deps.addSpend.mock.calls[0][0]).toBeCloseTo(0.0015)
   })
@@ -115,12 +115,12 @@ describe('one repair retry when a reply fails a check (3 Nov)', () => {
   const lastUser = (call: unknown[]) => { const m = call[1] as { role: string; content: string }[]; return m[m.length - 1] }
 
   it('asks again, saying it must be JSON, when the reply was plain text', async () => {
-    const primary = vi.fn().mockResolvedValueOnce(notJson).mockResolvedValueOnce(reply('Deepak built 70+ sites through the pipeline.'))
+    const primary = vi.fn().mockResolvedValueOnce(notJson).mockResolvedValueOnce(reply('Deepak built 80+ sites through the pipeline.'))
     const body = await (await createDeeHandler(deeDeps({ primary }))(deeReq(ask))).json()
     expect(primary).toHaveBeenCalledTimes(2)
     expect(lastUser(primary.mock.calls[1]).content).toMatch(/JSON/)
     expect((primary.mock.calls[1][1] as { role: string; content: string }[]).at(-2)).toEqual({ role: 'assistant', content: 'He has not trained models.' })
-    expect(body.text).toBe('Deepak built 70+ sites through the pipeline.')
+    expect(body.text).toBe('Deepak built 80+ sites through the pipeline.')
   })
 
   it('asks again, naming the word, when a correct refusal used a banned word like "salary"', async () => {
@@ -146,7 +146,7 @@ describe('one repair retry when a reply fails a check (3 Nov)', () => {
   })
 
   it('calls the model once when the first reply is fine', async () => {
-    const primary = vi.fn(async () => reply('Deepak built 70+ sites through the pipeline.'))
+    const primary = vi.fn(async () => reply('Deepak built 80+ sites through the pipeline.'))
     await createDeeHandler(deeDeps({ primary }))(deeReq(ask))
     expect(primary).toHaveBeenCalledOnce()
   })

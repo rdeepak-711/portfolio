@@ -21,7 +21,7 @@ describe('claims (from the evidence register)', () => {
   })
 
   it('uses the locked numbers exactly', () => {
-    expect(byId('F2')!.text).toContain('70+')
+    expect(byId('F2')!.text).toContain('80+')
     for (const n of ['108,043', '163,804', '60–70']) expect(byId('F7')!.text).toContain(n)
     expect(byId('F8')!.text).toContain('3 live forums')
     expect(byId('F9')!.text).toContain('4,616')

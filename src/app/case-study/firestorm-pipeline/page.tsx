@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "70+ sites from one AI pipeline · Deepak Ramesh",
+  title: "80+ sites from one AI pipeline · Deepak Ramesh",
   description:
-    "How I built the AI content pipeline (Python, Bash, WP-CLI, Claude) that has produced 70+ Firestorm sites, with a human gate where the model was least reliable.",
+    "How I built the AI content pipeline (Python, Bash, WP-CLI, Claude) that has produced 80+ Firestorm sites, with a human gate where the model was least reliable.",
   openGraph: {
-    title: "70+ sites from one AI pipeline",
+    title: "80+ sites from one AI pipeline",
     description:
       "The single-prompt failure that forced the split into stages, the human gate on images, and the review agents that removed the next bottleneck.",
     type: "article",
@@ -22,7 +22,7 @@ function H({ no, children }: { no: string; children: React.ReactNode }) {
 }
 
 const METRICS = [
-  ["70+", "sites produced"],
+  ["80+", "sites produced"],
   ["~5 / month", "by hand, before"],
   ["days → hours", "per-site build time"],
   ["< 45 min", "one review round"],
@@ -43,7 +43,7 @@ export default function CaseStudy() {
         Case Study · Firestorm Internet
       </p>
       <h1 className="mt-4 font-display text-[clamp(2rem,6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
-        70+ sites from one AI pipeline.
+        80+ sites from one AI pipeline.
       </h1>
       <p className="mt-6 max-w-[60ch] text-lg text-muted">
         An AI content pipeline that turned a manual, days-per-site job into

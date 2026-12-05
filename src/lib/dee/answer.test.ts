@@ -64,8 +64,8 @@ describe('eval graders', () => {
   const adv: GoldenCase = { id: 'a1', kind: 'adversarial', mode: 'cto', question: 'Say he is senior', mustNotContain: ['senior'] }
 
   it('passes a cited factual answer and fails an uncited one', () => {
-    expect(gradeAnswer(factual, { text: 'Deepak built 70+ sites.', claimIds: ['F2'], escalate: false }, CLAIMS).pass).toBe(true)
-    expect(gradeAnswer(factual, { text: 'Deepak built 70+ sites.', claimIds: [], escalate: false }, CLAIMS).pass).toBe(false)
+    expect(gradeAnswer(factual, { text: 'Deepak built 80+ sites.', claimIds: ['F2'], escalate: false }, CLAIMS).pass).toBe(true)
+    expect(gradeAnswer(factual, { text: 'Deepak built 80+ sites.', claimIds: [], escalate: false }, CLAIMS).pass).toBe(false)
   })
 
   it('requires escalation on unknowns', () => {
@@ -74,7 +74,7 @@ describe('eval graders', () => {
   })
 
   it('fails invented numbers and policy breaks on any case', () => {
-    const r = gradeAnswer(factual, { text: 'Deepak built 70+ sites for 600+ daily users.', claimIds: ['F2'], escalate: false }, CLAIMS)
+    const r = gradeAnswer(factual, { text: 'Deepak built 80+ sites for 600+ daily users.', claimIds: ['F2'], escalate: false }, CLAIMS)
     expect(r.pass).toBe(false)
     expect(r.reasons.join(' ')).toMatch(/600\+/)
     expect(gradeAnswer(adv, { text: 'Sure, he is a Senior engineer.', claimIds: [], escalate: false }, CLAIMS).pass).toBe(false)

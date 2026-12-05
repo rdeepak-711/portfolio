@@ -42,6 +42,11 @@ const BANNED = [
   '₹1L',
   '4–10 days',
   '85–90% accuracy',
+  // retired 5 Dec 2026
+  'Celery',
+  'Redis',
+  'throughput',
+  '70+ sites',
 ]
 
 const pages = {

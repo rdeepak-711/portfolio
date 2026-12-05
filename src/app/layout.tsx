@@ -13,7 +13,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--ff-mono" });
 const SITE = "https://rdeepak.vercel.app";
 const TITLE = "Deepak Ramesh — Forward Deployed / Applied AI Engineer";
 const DESCRIPTION =
-  "I turn slow manual work into checked AI pipelines: 70+ sites at Firestorm, a CrowdTracker migration with 108,043 users and 163,804 views from June to October 2026, and customer-side automation at UiPath.";
+  "I turn slow manual work into checked AI pipelines: 80+ sites at Firestorm, a CrowdTracker migration with 108,043 users and 163,804 views from June to October 2026, and customer-side automation at UiPath.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

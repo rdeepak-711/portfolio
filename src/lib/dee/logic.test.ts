@@ -10,14 +10,14 @@ import type { Claim } from '@/content/dee/types'
 
 describe('grounding', () => {
   it('extracts numbers, keeping ranges, plus-numbers and currency whole', () => {
-    const got = extractNumbers('70+ sites, 108,043 users, 85–90% entries, 60–70 visits, $0.41 a run, ₹1L+ and 3.5 hours')
-    for (const n of ['70+', '108,043', '85–90%', '60–70', '$0.41', '₹1L+', '3.5']) expect(got, n).toContain(n)
+    const got = extractNumbers('80+ sites, 108,043 users, 85–90% entries, 60–70 visits, $0.41 a run, ₹1L+ and 3.5 hours')
+    for (const n of ['80+', '108,043', '85–90%', '60–70', '$0.41', '₹1L+', '3.5']) expect(got, n).toContain(n)
   })
 
   it('flags numbers that no claim supports', () => {
-    const claims: Claim[] = [{ id: 'X', text: 'It built 70+ sites with 108,043 users.', confidence: 'verified', sourceLabel: 'src', sourceUrl: null, public: true }]
-    expect(ungroundedNumbers('He built 70+ sites for 108,043 users.', claims)).toEqual([])
-    expect(ungroundedNumbers('He built 70+ sites for 600+ users a day.', claims)).toEqual(['600+'])
+    const claims: Claim[] = [{ id: 'X', text: 'It built 80+ sites with 108,043 users.', confidence: 'verified', sourceLabel: 'src', sourceUrl: null, public: true }]
+    expect(ungroundedNumbers('He built 80+ sites for 108,043 users.', claims)).toEqual([])
+    expect(ungroundedNumbers('He built 80+ sites for 600+ users a day.', claims)).toEqual(['600+'])
   })
 
   it('exempts single digits and years', () => {
@@ -25,7 +25,7 @@ describe('grounding', () => {
   })
 
   it('the real claims ground the headline numbers', () => {
-    expect(ungroundedNumbers('70+ sites, 108,043 users, 45% to 85–90%, 4,616 users', CLAIMS)).toEqual([])
+    expect(ungroundedNumbers('80+ sites, 108,043 users, 45% to 85–90%, 4,616 users', CLAIMS)).toEqual([])
   })
 })
 

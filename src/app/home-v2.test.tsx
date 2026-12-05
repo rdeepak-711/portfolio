@@ -46,6 +46,6 @@ describe('home v2', () => {
 
   it('carries the locked proof numbers', () => {
     const t = html().textContent!
-    for (const n of ['70+', '108,043', '3 live forums', '45%', '85–90%', '#480', '51 installs']) expect(t, n).toContain(n)
+    for (const n of ['80+', '108,043', '3 live forums', '45%', '85–90%', '#480', '51 installs']) expect(t, n).toContain(n)
   })
 })
